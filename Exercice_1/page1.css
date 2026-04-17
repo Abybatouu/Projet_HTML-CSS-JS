@@ -1,0 +1,23 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 50px;
+}
+
+h1 {
+    color: rgb(1, 1, 104);
+    transition: color 0.5s;
+}
+
+button {
+    padding: 10px 20px;
+    background-color: rgb(44, 44, 220);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(17, 102, 187);
+}
