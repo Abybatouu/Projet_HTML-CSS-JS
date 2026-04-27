@@ -1,0 +1,64 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 480px;
+  margin: 60px auto;
+  padding: 0 1rem;
+  color: #1a1a1a;
+  background: #f9f9f7;
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+
+input {
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+input:focus {/*pour lorsque l'element est selectionner*/
+  border-color: #7F77DD;
+  box-shadow: 0 0 0 3px rgba(127, 119, 221, 0.2);
+}
+
+button {
+  height: 36px;
+  padding: 0 16px;
+  margin-left: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {/*au survol du bouton*/
+  background: #f1e9d4;
+}
+
+
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+li {
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid #e0e0db;
+  border-radius: 8px;
+  font-size: 14px;
+}

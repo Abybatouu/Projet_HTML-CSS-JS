@@ -1,0 +1,31 @@
+.card {
+    width: 250px;
+    padding: 20px;
+    border: 2px solid #9e7138;
+    border-radius: 8px;
+    background-color: #e7bf6a;
+    text-align: center;
+    transition: background-color 0.3s;
+    justify-content: center;
+}
+
+.card:hover {/*pour le style au survol*/
+    background-color: #9e7138;
+    color: white;
+}
+
+button {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    background-color: white;
+    color: #9e7138;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #e7bf6a;
+    color: black;
+}

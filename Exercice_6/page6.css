@@ -1,0 +1,29 @@
+body
+{
+    text-align: center;
+}
+table {
+  border-collapse: collapse;
+  width: 60%;
+  margin: 20px auto;
+}
+th, td {
+  border: 1px solid #333;
+  padding: 8px 12px;
+  text-align: center;
+}
+th {
+  background-color: #e7bf6a;
+  color: #9e7138;
+}
+input[type="button"] {
+  background-color: #9e7138;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+input[type="button"]:hover {
+  background-color: #e7bf6a;
+  color: #333;
+}

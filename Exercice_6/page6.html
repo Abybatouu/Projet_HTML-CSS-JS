@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice 6</title>
+    <link rel="stylesheet" href="page6.css">
+</head>
+<body>
+    <h1>Gestion de tâches</h1>
+    <b>Ajout d'un Utilisateur</b>
+    <form id="form">
+        <label for="prenom">Prenom : </label>
+        <input type="text" name="prenom" id="prenom">
+        <label for="nom">Nom : </label>
+        <input type="text" name="nom" id="nom">
+        <input type="submit" value="ajouter" ><br>
+    </form>
+    
+    <table id="tab">
+        <tr>
+            <th>Prenom</th>
+            <th>Nom</th>
+             <th>Actions</th>
+            <th>Taches</th>
+        </tr>
+    </table>
+
+    <h2>Utilisateurs archivés</h2>
+    <table id="tabArchive">
+        <tr>
+            <th>Prénom</th>
+            <th>Nom</th>
+            <th>Action</th>
+        </tr>
+    </table>
+
+    <h2>Gestion des tâches</h2>
+
+    <form id="formTache">
+        <label for="tache">Nom de la tâche :</label>
+        <input type="text" id="tache" name="tache">
+
+        <label for="utilisateurTache"> pour </label>
+        <select id="utilisateurTache" name="utilisateurTache">
+            <option value="">Choisir un utilisateur</option>
+        </select>
+
+        <input type="submit" value="Ajouter tâche">
+    </form>
+
+    <script src="page6.js"></script>
+</body>
+</html>

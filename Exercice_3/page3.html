@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="page3.css">    
+    <title>Exercice 3</title>
+</head>
+<body>
+    <form id="form">
+        <label for="Nom">Nom : </label>
+        <input type="text" name="nom" id="nom"><br/>
+        <label for="age">Age : </label>
+        <input type="number" name="age" id="age"><br/>
+        <label for="sexe">Sexe : </label>
+        <input type="radio" name="sexe" value="Homme" class="sexe">Homme
+        <input type="radio" name="sexe" value="Femme" class="sexe">Femme<br/>
+        <label for="loisir">Loisir</label>
+        <input type="checkbox" name="loisir" id="" value="Jeux">Jeux
+        <input type="checkbox" name="loisir" id="" value="Sport">Sport
+        <input type="checkbox" name="loisir" id="" value="Voyage">Voyage<br/>
+        <label for="pays">Pays</label>
+        <select name="pays" id="">
+            <option value="Senegal">Senegal</option>
+            <option value="Gambie">Gambie</option>
+            <option value="Mali">Mali</option>
+            <option value="Mauritanie">Mauritanie</option>
+            <option value="Guinee">Guinee</option>
+        </select><br>
+        <input type="submit" value="Envoyer">
+    </form>
+    <div id="recup"></div>
+
+    <script src="page3.js"></script>
+</body>
+</html>
