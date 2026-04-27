@@ -1,29 +1,159 @@
-body
-{
-    text-align: center;
+* {
+  box-sizing: border-box;
 }
+
+body {
+  background-color: #0d1b2a;
+  color: #c8ddf0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  color: #e0eaf5;
+  font-size: 26px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+h2 {
+  color: #7aa8d4;
+  font-size: 17px;
+  font-weight: 500;
+  margin: 28px 0 10px;
+}
+
+b {
+  color: #7aa8d4;
+  font-size: 14px;
+}
+
+form {
+  margin: 14px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+label {
+  color: #7aa8d4;
+  font-size: 14px;
+}
+
+input[type="text"] {
+  background: #162336;
+  border: 1px solid #1e3a5f;
+  color: #c8ddf0;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+input[type="text"]:focus {
+  border-color: #378add;
+}
+
+select {
+  background: #162336;
+  border: 1px solid #1e3a5f;
+  color: #c8ddf0;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+}
+
+input[type="submit"] {
+  background-color: #1a4a7a;
+  color: #c8ddf0;
+  border: none;
+  padding: 7px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+input[type="submit"]:hover {
+  background-color: #1e5a96;
+}
+
 table {
   border-collapse: collapse;
-  width: 60%;
-  margin: 20px auto;
+  width: 80%;
+  margin: 10px auto 20px;
 }
-th, td {
-  border: 1px solid #333;
-  padding: 8px 12px;
-  text-align: center;
+
+thead tr {
+  background-color: #102030;
 }
+
 th {
-  background-color: #e7bf6a;
-  color: #9e7138;
+  color: #7aa8d4;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 11px 14px;
+  text-align: left;
+  border-bottom: 1px solid #1e3a5f;
 }
+
+td {
+  color: #c8ddf0;
+  font-size: 13px;
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid #162336;
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background-color: #112030;
+}
+
 input[type="button"] {
-  background-color: #9e7138;
-  color: white;
   border: none;
-  padding: 5px 10px;
+  padding: 4px 10px;
+  border-radius: 5px;
   cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  margin-right: 4px;
 }
+
+input[type="button"][value="Modifier"] {
+  background-color: #1a4a7a;
+  color: #c8ddf0;
+}
+
+input[type="button"][value="Supprimer"] {
+  background-color: #3a1010;
+  color: #e07070;
+}
+
+input[type="button"][value="Archiver"] {
+  background-color: #2a2a10;
+  color: #c0b040;
+}
+
+input[type="button"][value="Désarchiver"] {
+  background-color: #1a4a7a;
+  color: #c8ddf0;
+}
+
+input[type="button"][value="Terminé"] {
+  background-color: #0d2e1a;
+  color: #4caf82;
+}
+
+input[type="button"][value="Terminé"]:hover {
+  background-color: #0f3d22;
+}
+
 input[type="button"]:hover {
-  background-color: #e7bf6a;
-  color: #333;
+  opacity: 0.85;
 }

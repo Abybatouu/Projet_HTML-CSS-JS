@@ -62,98 +62,107 @@ formTache.addEventListener("submit", function (e) {
     formTache.reset();
 });
 
+// ============ FONCTION PRINCIPALE ============
 function afficherUtilisateurs() {
-    
+    reinitialiserTableaux();
+
+    utilisateurs.forEach(function (user, index) {
+        if (user.archive === false) {
+            tab.appendChild(creerLigneUtilisateur(user, index));
+        }
+        if (user.archive === true) {
+            tabArchive.appendChild(creerLigneArchive(user, index));
+        }
+    });
+}
+
+// ============ REINITIALISER LES TABLEAUX ============
+function reinitialiserTableaux() {
     tab.innerHTML = `
         <tr>
-            <th>Prenom</th>
+            <th>Prénom</th>
             <th>Nom</th>
             <th>Actions</th>
-            <th>Taches</th>
+            <th>Tâche</th>
+            <th>État</th>
+            <th>Actions tâche</th>
         </tr>
     `;
 
     tabArchive.innerHTML = `
         <tr>
-            <th>Prenom</th>
+            <th>Prénom</th>
             <th>Nom</th>
             <th>Action</th>
         </tr>
     `;
-
-    utilisateurs.forEach(function (user, index) {
-        if (user.archive === false) {
-
-            let listeTaches = "";
-
-            taches.forEach(function (tache, i) {
-                if (tache.utilisateur == index) {
-
-                    let texte = tache.nom;
-
-                    if (tache.termine === true) {
-                        texte += " (Terminée)";
-                    }
-
-                    listeTaches +=
-                        texte +
-                        " <input type='button' value='Terminé' onclick='Terminer(" + i + ")'>" +
-                        " <input type='button' value='Supprimer' onclick='SupprimerTache(" + i + ")'><br>";
-                }
-            });
-
-            if (listeTaches === "") {
-                listeTaches = "Aucune tâche";
-            }
-
-            const tr = document.createElement("tr");
-
-            tr.innerHTML =
-                "<td>" + user.prenom + "</td>" +
-                "<td>" + user.nom + "</td>" +
-                "<td>" +
-                "<input type='button' value='Modifier' class='modifier'> " +
-                "<input type='button' value='Supprimer' class='supprimer'> " +
-                "<input type='button' value='Archiver' class='archiver'>" +
-                "</td>" +
-                "<td>" + listeTaches + "</td>";
-
-            tr.querySelector(".modifier").addEventListener("click", function () {
-                Modifier(index);
-            });
-
-            tr.querySelector(".supprimer").addEventListener("click", function () {
-                Supprimer(index);
-            });
-
-            tr.querySelector(".archiver").addEventListener("click", function () {
-                Archiver(index);
-            });
-
-            tab.appendChild(tr);
-        }
-
-        /*
-        Utilisateurs archivés
-        */
-        if (user.archive === true) {
-            const trArchive = document.createElement("tr");
-
-            trArchive.innerHTML =
-                "<td>" + user.prenom + "</td>" +
-                "<td>" + user.nom + "</td>" +
-                "<td><input type='button' value='Désarchiver' class='desarchiver'></td>";
-
-            trArchive.querySelector(".desarchiver").addEventListener("click", function () {
-                Desarchiver(index);
-            });
-
-            tabArchive.appendChild(trArchive);
-        }
-    });
 }
 
-//========================FONCTIONS UTILISATEURS========================
+// ============ CREER UNE LIGNE UTILISATEUR ACTIF ============
+function creerLigneUtilisateur(user, index) {
+    const { nomTaches, etatTaches, actionsTaches } = getTachesUtilisateur(index);
+
+    const tr = document.createElement("tr");
+
+    tr.innerHTML =
+        "<td>" + user.prenom + "</td>" +
+        "<td>" + user.nom + "</td>" +
+        "<td>" +
+            "<input type='button' value='Modifier' class='modifier'> " +
+            "<input type='button' value='Supprimer' class='supprimer'> " +
+            "<input type='button' value='Archiver' class='archiver'>" +
+        "</td>" +
+        "<td>" + nomTaches + "</td>" +
+        "<td>" + etatTaches + "</td>" +
+        "<td>" + actionsTaches + "</td>";
+
+    tr.querySelector(".modifier").addEventListener("click", () => Modifier(index));
+    tr.querySelector(".supprimer").addEventListener("click", () => Supprimer(index));
+    tr.querySelector(".archiver").addEventListener("click", () => Archiver(index));
+
+    return tr;
+}
+
+// ============ CREER UNE LIGNE UTILISATEUR ARCHIVE ============
+function creerLigneArchive(user, index) {
+    const trArchive = document.createElement("tr");
+
+    trArchive.innerHTML =
+        "<td>" + user.prenom + "</td>" +
+        "<td>" + user.nom + "</td>" +
+        "<td><input type='button' value='Désarchiver' class='desarchiver'></td>";
+
+    trArchive.querySelector(".desarchiver").addEventListener("click", () => Desarchiver(index));
+
+    return trArchive;
+}
+
+// ============ RECUPERER LES TACHES D'UN UTILISATEUR ============
+function getTachesUtilisateur(index) {
+    let nomTaches = "";
+    let etatTaches = "";
+    let actionsTaches = "";
+
+    taches.forEach(function (tache, i) {
+        if (tache.utilisateur == index) {
+            nomTaches    += tache.nom + "<br>";
+            etatTaches   += (tache.termine ? "✔ Terminée" : "⏳ En cours") + "<br>";
+            actionsTaches +=
+                "<input type='button' value='Terminé' onclick='Terminer(" + i + ")'> " +
+                "<input type='button' value='Supprimer' onclick='SupprimerTache(" + i + ")'><br>";
+        }
+    });
+
+    if (nomTaches === "") {
+        nomTaches     = "Aucune tâche";
+        etatTaches    = "-";
+        actionsTaches = "-";
+    }
+
+    return { nomTaches, etatTaches, actionsTaches };
+}
+
+//========================AUTRES FONCTIONS========================
 function Modifier(index) {
     document.getElementById("prenom").value = utilisateurs[index].prenom;
     document.getElementById("nom").value = utilisateurs[index].nom;
